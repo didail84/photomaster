@@ -1,0 +1,16 @@
+PhotoMaster 3.2.0
+=================
+
+Téléchargez PhotoMaster-installation.zip, décompressez-le à la place de l'ancienne version, puis
+lancez Installer_Windows.bat, Installer_Mac.command ou Installer_Linux.sh. Vos bibliothèques sont
+reprises telles quelles.
+
+Nouveautés (socle commun des logiciels)
+---------------------------------------
+- Chantiers ▸ « Synchroniser avec la base commune » : les chantiers connus de Roseau Gestion,
+  PhytoQuant, Atelier Bois, Berge & Bois… apparaissent dans PhotoMaster (les photos s'y rattachent
+  par GPS et par date), et les chantiers de PhotoMaster sont partagés avec eux.
+  Fichier commun : Documents/Didail/base-commune.json. Rien n'est jamais écrasé.
+- Journal des plantages : une erreur imprévue est notée (plantages.json dans le dossier des données)
+  et un bouton « Signaler sur GitHub » ouvre un signalement déjà rempli. Le logiciel continue.
+- Banc d'essai du socle (tests/test_socle.py) lancé par GitHub à chaque envoi.

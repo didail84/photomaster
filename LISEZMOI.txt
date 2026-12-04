@@ -1,4 +1,4 @@
-PHOTOMASTER 3.1 — photothèque intelligente (Mac, Windows, Linux)
+PHOTOMASTER 3.2 — photothèque intelligente (Mac, Windows, Linux)
 ================================================================
 
 INSTALLER

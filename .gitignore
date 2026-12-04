@@ -5,3 +5,4 @@ dist/
 build/
 installation.json
 photomaster/assets/models/face_recognition_sface_2021dec.onnx
+controle-*.json

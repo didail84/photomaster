@@ -34,8 +34,24 @@ def main():
                                     "la modification n'a pas été enregistrée.")
             return
         traceback.print_exception(t, v, tb)
+        lien = ""
+        try:   # socle commun : le plantage est noté (plantages.json) avec un lien de signalement prérempli
+            from photomaster import APP_VERSION, socle
+            from photomaster.config import app_data_dir
+            v.__traceback__ = tb
+            lien = socle.lien_github(socle.noter_plantage(app_data_dir(), v, APP_VERSION))
+        except Exception:
+            pass
         try:
-            QMessageBox.warning(None, "Erreur", "".join(traceback.format_exception_only(t, v))[:800])
+            box = QMessageBox(QMessageBox.Warning, "Erreur", "".join(traceback.format_exception_only(t, v))[:800]
+                              + "\n\nL'erreur est notée dans le journal des plantages. PhotoMaster continue.")
+            sig = box.addButton("Signaler sur GitHub", QMessageBox.ActionRole) if lien else None
+            box.addButton(QMessageBox.Ok)
+            box.exec()
+            if sig is not None and box.clickedButton() is sig:
+                from PySide6.QtCore import QUrl
+                from PySide6.QtGui import QDesktopServices
+                QDesktopServices.openUrl(QUrl(lien))
         except Exception:
             pass
     sys.excepthook = excepthook

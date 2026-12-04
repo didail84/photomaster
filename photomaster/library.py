@@ -91,7 +91,7 @@ class Library:
                     pass
 
     def real_path(self, path: str | None) -> str | None:
-        """Chemin d'un original sur ce poste (le NAS peut être monté différemment : \\NAS\photos, /Volumes/photos…)."""
+        r"""Chemin d'un original sur ce poste (le NAS peut être monté différemment : \\NAS\photos, /Volumes/photos…)."""
         if not path or not self.path_map:
             return path
         for a, b in self.path_map:

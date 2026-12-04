@@ -57,6 +57,7 @@ class ChantiersView(QWidget):
         m.addAction("🎞 Timelapse du chantier…", self.timelapse)
         m.addAction("📤 Envoyer vers un autre logiciel (dossier chantier, 3D)…", self.bridge)
         m.addAction("📥 Importer une fiche chantier (JSON)…", self.import_json)
+        m.addAction("🔄 Synchroniser avec la base commune (Roseau Gestion, PhytoQuant…)", self.synchro_base)
         m.addSeparator()
         m.addAction("⏱ Importer le pointage des heures…", self.import_pointage)
         m.addAction("📊 Liste des photos du chantier (Excel / CSV)…", self.excel)
@@ -358,6 +359,20 @@ class ChantiersView(QWidget):
             return
         self._changed()
         self.select_chantier(cid)
+
+    def synchro_base(self):
+        """Chantiers partagés avec les autres logiciels de Didier (Documents/Didail/base-commune.json)."""
+        from .. import socle
+        try:
+            r = socle.synchroniser(self.ctx.lib)
+        except Exception as e:  # noqa: BLE001
+            QMessageBox.warning(self, "Base commune", f"Synchronisation impossible : {e}")
+            return
+        self._changed()
+        QMessageBox.information(self, "Base commune",
+                                f"{r['importes']} chantier(s) ajouté(s) depuis les autres logiciels.\n"
+                                f"{r['partages']} chantier(s) de PhotoMaster partagé(s).\n\n"
+                                f"Fichier : {socle.dossier_didail() / 'base-commune.json'}")
 
 
 def excel_recap(parent, ctx):

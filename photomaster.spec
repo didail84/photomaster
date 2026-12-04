@@ -24,6 +24,6 @@ exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="PhotoMaster", console
 coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="PhotoMaster")
 if sys.platform == "darwin":
     app = BUNDLE(coll, name="PhotoMaster.app", icon=icon, bundle_identifier="fr.photomaster.app",
-                 info_plist={"NSHighResolutionCapable": True, "CFBundleShortVersionString": "3.1.0",
+                 info_plist={"NSHighResolutionCapable": True, "CFBundleShortVersionString": "3.2.0",
                             "NSMicrophoneUsageDescription": "Enregistrer des notes vocales de chantier",
                             "NSLocalNetworkUsageDescription": "Recevoir les photos du téléphone par le Wi-Fi"})
