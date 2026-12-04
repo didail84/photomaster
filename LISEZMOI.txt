@@ -1,0 +1,45 @@
+PHOTOMASTER 3.1 — photothèque intelligente (Mac, Windows, Linux)
+================================================================
+
+INSTALLER
+---------
+1. Il faut Python 3.12 : https://www.python.org/downloads/
+   (Windows : cocher « Add python.exe to PATH » ; Mac : « macOS 64-bit universal2 installer »)
+2. Décompressez ce dossier là où il restera (ex. Documents\PhotoMaster), puis :
+   Windows : double-clic sur « Installer_Windows.bat »
+             (si « Windows a protégé votre ordinateur » : « Informations complémentaires » > « Exécuter quand même »)
+   Mac     : clic droit sur « Installer_Mac.command » > Ouvrir > Ouvrir
+   Linux   : bash Installer_Linux.sh
+3. Répondez « O » pour l'IA (contenu des photos + notes vocales). La rédaction par IA locale est
+   facultative (sur le vieux Mac, préférez Gemini, voir plus bas).
+Il faut Internet pendant l'installation (10 à 30 minutes). Mise à jour : décompressez la nouvelle
+version à la place de l'ancienne et relancez le même fichier ; vos bibliothèques sont gardées.
+
+PREMIER LANCEMENT
+-----------------
+- Outils > Vérifier mon installation : tout doit être ✔ (sinon, suivez le conseil affiché ou
+  copiez le rapport et envoyez-le).
+- Réglages > Rapports et entreprise : nom, logo, adresse.
+- Réglages > Ordinateur et IA : « Automatique » choisit l'IA légère sur un ordinateur ancien.
+  Pour Gemini (comptes rendus) : collez la clé gratuite obtenue sur https://aistudio.google.com/apikey
+- Réglages > Profils : un profil par personne de la famille (facultatif), mode simple pour le plus jeune.
+- « ＋ Dossier » pour ajouter vos photos ; « 📱 Recevoir » pour envoyer celles du téléphone par le Wi-Fi.
+
+OÙ SONT LES DONNÉES
+-------------------
+Windows : %APPDATA%\PhotoMaster          Mac : ~/Library/Application Support/PhotoMaster
+Linux   : ~/.local/share/PhotoMaster
+Vos photos restent dans leurs dossiers : PhotoMaster ne les déplace ni ne les modifie jamais.
+
+PAGE CLAUDE (consultation sans installation)
+--------------------------------------------
+Chantiers > Plus > « Exporter pour la page Claude » crée un fichier .json. Ouvrez-le dans la page
+« PhotoMaster consultation » : https://claude.ai/artifact/6s9hh5HvTKTJTbi1F5qomB
+
+DÉSINSTALLER
+------------
+Dans PhotoMaster : Aide > Désinstaller. Ou « Desinstaller_Windows.bat » (aussi dans Paramètres >
+Applications), « Desinstaller_Mac.command », « desinstaller_linux.sh », ou Grand Ménage.
+Les photos ne sont jamais touchées ; vos données PhotoMaster sont gardées par défaut.
+
+Mises à jour : https://github.com/didail84/photomaster — guide complet : README.md

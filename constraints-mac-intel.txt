@@ -1,0 +1,10 @@
+# Versions figées pour les Mac Intel (ex. MacBook Pro 2011 sous macOS 12 Monterey).
+# PyTorch ne publie plus rien après la 2.2.2 pour ces Mac, et cette version exige NumPy 1.x.
+numpy>=1.24,<2
+torch==2.2.2
+transformers>=4.41,<4.50
+sentence-transformers>=3.0,<3.5
+opencv-python-headless>=4.8,<4.11
+opencv-python>=4.8,<4.11
+onnxruntime<1.20
+PySide6>=6.6,<6.10

@@ -1,0 +1,32 @@
+PhotoMaster 3.1.0
+=================
+
+Téléchargez PhotoMaster-installation.zip, décompressez-le à la place de l'ancienne version, puis
+lancez Installer_Windows.bat, Installer_Mac.command ou Installer_Linux.sh. Vos bibliothèques sont
+reprises et mises à niveau automatiquement (pensez à les sauvegarder avant).
+
+Nouveautés
+----------
+- Vérifier mon installation : chaque fonction testée sur l'ordinateur, avec le conseil si besoin.
+- IA légère automatique pour les ordinateurs anciens (Mac Intel sous macOS 12, peu de mémoire).
+- Recevoir les photos du téléphone par le Wi-Fi (QR code), avec leur date d'origine.
+- Export pour la page Claude « PhotoMaster consultation » : chantiers consultables depuis n'importe
+  quel PC, compte rendu rédigé par Claude.
+- Espèces végétales sur les photos (invasives en rouge), liste importée de L'Herbier de France.
+- Import du pointage des heures (formulaire Google, Excel, CSV) dans le journal de chantier.
+- Import des photos récupérées par RecupMaster / PhotoRec (tri, doublons, rangement par date).
+- Exports Excel / CSV : photos d'un chantier, récapitulatif de tous les chantiers.
+- Profils de la famille, photos privées masquées aux enfants, mode simple à grosses images.
+- Gemini en option pour rédiger les comptes rendus (texte seulement, jamais de photo).
+- Désinstallateur Mac / Windows / Linux, inscription dans Paramètres ▸ Applications.
+- Vérification des nouvelles versions (GitHub, ou Relais / NAS).
+
+Corrections
+-----------
+- Mac Intel (MacBook Pro 2011) : versions compatibles figées ; la rédaction IA n'essaie plus
+  d'utiliser l'accélération Metal, non gérée par ces Mac.
+- OpenCV 5 (sorti récemment) cassait la détection des yeux fermés et des plaques : version 4 figée
+  et code rendu tolérant.
+- Lecture du texte (OCR) désormais installée aussi avec Python 3.13.
+- La visionneuse n'ouvre plus le son pour une simple photo ; si le son de l'ordinateur ne
+  fonctionne pas, les vidéos sont lues sans le son au lieu de fermer PhotoMaster.

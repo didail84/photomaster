@@ -1,0 +1,30 @@
+PhotoMaster — publier sur GitHub (gratuit) pour les mises à jour
+================================================================
+
+Dépôt prévu : https://github.com/didail84/photomaster (public)
+PhotoMaster vérifie déjà ce dépôt au démarrage (Réglages ▸ Mises à jour).
+
+1. ENVOYER LE DOSSIER (GitHub Desktop)
+   • File > Add local repository… > dossier PhotoMaster > « create a repository » (nom : photomaster),
+     puis « Publish repository » en DÉCOCHANT « Keep this code private ».
+   (.venv, dist, build et les modèles d'IA ne partent pas : le fichier .gitignore les exclut.)
+
+2. PUBLIER LA VERSION 3.1.0 (c'est vous qui créez la release)
+   • Page du dépôt > « Releases » > « Create a new release ».
+   • « Choose a tag » : v3.1.0 > « Create new tag ».
+   • Titre : PhotoMaster 3.1.0 — texte : copiez docs/Release-3.1.0.txt.
+   • Glissez le fichier PhotoMaster-installation.zip dans la zone des fichiers joints.
+   • « Publish release ».
+
+3. VERSIONS SUIVANTES
+   • Le numéro est dans photomaster/__init__.py (APP_VERSION) et relais.json : 3.1.1 pour une
+     correction, 3.2.0 pour des nouveautés. Puis « Commit », « Push origin » et une nouvelle release.
+
+RELAIS ET GRAND MÉNAGE
+   • relais.json (à la racine) décrit le logiciel pour Relais : id « photomaster », dépôt, kit, lanceurs,
+     dossiers de données et désinstalleurs. Relais peut prendre l'archive de la release.
+   • Pour passer par le NAS : Réglages ▸ Mises à jour ▸ « Mises à jour depuis » = adresse du relais.json
+     sur le NAS (un catalogue Relais avec plusieurs logiciels est aussi accepté).
+   • Chaque installation écrit installation.json (dans le dossier des données et celui du programme) :
+     éditeur didail84, version, chemins du programme, des données, des raccourcis et du désinstalleur.
+     Sous Windows, PhotoMaster est aussi inscrit dans Paramètres ▸ Applications (éditeur : didail84).

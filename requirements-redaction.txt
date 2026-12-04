@@ -1,0 +1,6 @@
+# PhotoMaster — option « Compte rendu rédigé par IA locale » (facultatif)
+# Petit modèle de langue Qwen2.5-3B (≈ 2 Go, téléchargé au premier usage), fonctionne hors ligne.
+# Paquets précompilés pour Windows / Mac (évite d'installer un compilateur) :
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+--prefer-binary
+llama-cpp-python>=0.3

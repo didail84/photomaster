@@ -1,0 +1,6 @@
+# PhotoMaster — module d'IA « compréhension du contenu » (étiquettes auto + recherche par le sens)
+# Installe PyTorch (≈ 250 Mo à 1 Go selon le système). Les modèles CLIP (≈ 1,1 Go) sont
+# téléchargés une seule fois au premier lancement, puis tout fonctionne hors ligne.
+sentence-transformers>=2.7
+# Notes vocales : transcription hors ligne (modèle Whisper « small » ≈ 470 Mo, téléchargé au premier usage)
+faster-whisper>=1.0

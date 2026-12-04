@@ -1,0 +1,20 @@
+{
+  "nom": "PhotoMaster",
+  "id": "photomaster",
+  "depot": "didail84/photomaster",
+  "editeur": "didail84",
+  "version": "3.1.0",
+  "plateformes": ["mac", "windows", "linux"],
+  "techno": "python-pyside6",
+  "lancement": {"mac": "lancer_mac.command", "windows": "lancer_windows.bat", "linux": "lancer_linux.sh"},
+  "dependances": "requirements.txt",
+  "conserver": [".venv"],
+  "fichiers": {"kit": "PhotoMaster-installation.zip"},
+  "donnees": {
+    "mac": "~/Library/Application Support/PhotoMaster",
+    "windows": "%APPDATA%\\PhotoMaster",
+    "linux": "~/.local/share/PhotoMaster"
+  },
+  "desinstallation": {"mac": "Desinstaller_Mac.command", "windows": "Desinstaller_Windows.bat",
+                      "linux": "desinstaller_linux.sh"}
+}

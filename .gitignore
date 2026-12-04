@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+installation.json
+photomaster/assets/models/face_recognition_sface_2021dec.onnx
