@@ -13,7 +13,7 @@ jobs:
       - name: Bibliothèques système pour Qt (sans écran)
         run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
       - name: Dépendances
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt scikit-image
       - name: Banc du socle (base commune, plantages)
         run: python tests/test_socle.py
       - name: Cœur et interface
