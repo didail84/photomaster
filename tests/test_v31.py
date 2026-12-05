@@ -36,7 +36,7 @@ ClipEngine.get().backend = FakeClip()
 voice.Transcriber.get().backend = FakeWhisper()
 ai_report.LocalLLM.get().backend = FakeLLM()
 weather._fetcher = fake_weather
-assert APP_VERSION == "3.2.0"
+assert APP_VERSION == "3.3.0"
 
 S = TMP / "samples"
 make_samples(S)
@@ -107,15 +107,15 @@ st.data["redaction_engine"] = "local"
 FAKE = {}
 updates._opener = lambda src: FAKE[src]
 FAKE["https://api.github.com/repos/didail84/photomaster/releases/latest"] = json.dumps(
-    {"tag_name": "v3.3.0", "html_url": "https://github.com/didail84/photomaster/releases/tag/v3.3.0",
+    {"tag_name": "v3.4.0", "html_url": "https://github.com/didail84/photomaster/releases/tag/v3.4.0",
      "body": "Nouveautés", "assets": [{"name": "PhotoMaster-installation.zip", "browser_download_url": "u"}]}).encode()
 st.data["update_last"] = 0
 i = updates.check(st)
 print("mise à jour GitHub :", i["version"], i["available"])
-assert i["available"] and i["version"] == "3.3.0"
+assert i["available"] and i["version"] == "3.4.0"
 assert updates.check(st)["skipped"]                     # pas deux fois dans la journée
 st.data["update_last"] = 0
-st.data["update_skip"] = "3.3.0"
+st.data["update_skip"] = "3.4.0"
 assert not updates.check(st)["available"]               # version ignorée
 assert updates.newer("3.10.0", "3.9.9") and not updates.newer("3.1.0", "3.1.0") and updates.newer("v3.1.1", "3.1.0")
 nas = TMP / "nas" / "relais.json"
@@ -125,11 +125,11 @@ nas.write_text(json.dumps({"nom": "PhotoMaster", "id": "photomaster", "depot": "
 updates._opener = None
 st.data["update_source"] = str(nas)
 assert not updates.check(st, force=True)["available"]
-nas.write_text(json.dumps({"logiciels": [{"id": "relais", "version": "9"}, {"id": "photomaster", "version": "3.3.0",
+nas.write_text(json.dumps({"logiciels": [{"id": "relais", "version": "9"}, {"id": "photomaster", "version": "3.4.0",
                                                                              "notes": "via NAS"}]}))
 i = updates.check(st, force=True)
 print("mise à jour NAS (catalogue Relais) :", i["version"], i["available"], i["notes"])
-assert i["available"] and i["version"] == "3.3.0"
+assert i["available"] and i["version"] == "3.4.0"
 st.data["update_source"] = "didail84/photomaster"
 relais = json.loads((ROOT / "relais.json").read_text(encoding="utf-8"))
 assert relais["version"] == APP_VERSION and relais["id"] == "photomaster" and relais["depot"] == "didail84/photomaster"

@@ -1,0 +1,37 @@
+# Publie le kit d'installation de PhotoMaster quand une étiquette de version (v3.3.0…) est poussée
+# ou qu'une release est créée : PhotoMaster-installation.zip (Installer_Mac.command, Installer_Windows.bat…).
+name: Publication
+
+on:
+  push:
+    tags: ['v*', 'V*']
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication-${{ github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Banc du socle (un seul cas faux bloque la version)
+        run: pip install -r requirements.txt && python tests/test_socle.py
+      - name: Fabriquer le kit
+        run: git archive --format=zip --prefix=PhotoMaster/ -o PhotoMaster-installation.zip HEAD
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: PhotoMaster ${{ github.event.release.tag_name || github.ref_name }}
+          body_path: NOTES-VERSION.md
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+          files: |
+            PhotoMaster-installation.zip
+            controle-socle.json

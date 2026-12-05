@@ -74,6 +74,15 @@ cas("Plantage noté une seule fois avec compteur", len(liste) == 1 and liste[0][
 lien = socle.lien_github(p)
 cas("Lien de signalement vers didail84/photomaster", lien.startswith("https://github.com/didail84/photomaster/issues/new?") and "PhotoMaster" in lien)
 
+# --- socle 3.0 : Carrefour
+reg = socle.inscrire(APP_VERSION, suite="famille")
+cas("Inscription dans le registre des logiciels", reg["logiciels"]["PhotoMaster"]["version"] == APP_VERSION and reg["logiciels"]["PhotoMaster"]["socle"] == "3.0.0")
+socle.noter_activite("Photos triées", "Phyto Saignon")
+act = json.loads((TMP / "Didail" / "activite.json").read_text(encoding="utf-8"))["activite"]
+cas("Activité notée pour la fiche chantier commune", act[0]["logiciel"] == "PhotoMaster" and act[0]["chantier"] == "Phyto Saignon")
+f = socle.deposer("Roseau Gestion", {"titre": "Photos", "texte": "12 photos"})
+cas("Envoi déposé dans la boîte de Roseau Gestion", f.parent.name == "Roseau_Gestion" and json.loads(f.read_text(encoding="utf-8"))["de"] == "PhotoMaster")
+
 if os.environ.get("PM_FAUX") == "1":
     cas("Cas faussé volontairement (PM_FAUX=1)", False)
 print(f"\nBanc du socle PhotoMaster {APP_VERSION} : {ok} juste(s), {ko} faux")

@@ -70,7 +70,7 @@ echo [6/6] Raccourcis et inscription dans la liste des programmes...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0creer_raccourci.ps1"
 set "KEY=HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\PhotoMaster"
 reg add "%KEY%" /v DisplayName /d "PhotoMaster" /f >nul
-reg add "%KEY%" /v DisplayVersion /d "3.2.0" /f >nul
+reg add "%KEY%" /v DisplayVersion /d "3.3.0" /f >nul
 reg add "%KEY%" /v Publisher /d "didail84" /f >nul
 reg add "%KEY%" /v InstallLocation /d "%~dp0." /f >nul
 reg add "%KEY%" /v DisplayIcon /d "%~dp0photomaster\assets\icon.ico" /f >nul

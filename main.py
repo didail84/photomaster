@@ -16,6 +16,11 @@ def main():
     QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)   # requis par la carte (QtWebEngine)
     from photomaster import APP_NAME
     app = QApplication(sys.argv)
+    try:  # socle 3.0 : inscription dans le Carrefour (les autres logiciels peuvent ouvrir PhotoMaster)
+        from photomaster import APP_VERSION as _V, socle as _socle
+        _socle.inscrire(_V, suite='famille', couleur='#2C5DA8')
+    except Exception:
+        pass
     app.setApplicationName(APP_NAME)
     app.setOrganizationName(APP_NAME)
     # boutons standard de Qt en français (« Annuler », « Oui »…)

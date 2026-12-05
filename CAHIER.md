@@ -4,10 +4,10 @@ Suites **Famille** et **Chantier**. Dépôt : `didail84/photomaster`.
 
 ## État au 4 décembre 2026
 
-- Version en cours : **3.2.0** (socle commun : base commune des chantiers, journal des plantages). 3.1.0 = version livrée par Didier.
+- Version en cours : **3.3.0** (socle 3.0 « Le Carrefour » : inscription au registre des logiciels Didail, activité commune, envois entre logiciels). 3.2.0 = socle commun : base commune des chantiers, journal des plantages. 3.1.0 = version livrée par Didier.
 - Ce que fait le logiciel : photothèque intelligente pour les photos de famille et de chantier, avec IA locale (visages, classement), sur Mac, Windows et Linux.
 - Technique : Python 3 + PySide6 ; lanceurs `lancer_mac.command`, `lancer_windows.bat`, `lancer_linux.sh` ; installateurs et désinstalleurs fournis ; `relais.json` pour Relais et Grand Ménage ; tests dans `tests/`. Les modèles d'IA et l'environnement `.venv` ne sont pas dans le dépôt (voir `.gitignore`).
-- Publication : voir `docs/GitHub.txt` et `docs/Release-3.2.0.txt` (texte de la release).
+- Publication : voir `docs/GitHub.txt` et `NOTES-VERSION.md` (publication automatique à chaque étiquette v…) (texte de la release).
 
 ## Reste à faire
 

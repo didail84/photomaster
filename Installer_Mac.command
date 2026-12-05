@@ -94,8 +94,8 @@ cat > "$APP/Contents/Info.plist" <<EOS
 <key>CFBundleName</key><string>PhotoMaster</string>
 <key>CFBundleDisplayName</key><string>PhotoMaster</string>
 <key>CFBundleIdentifier</key><string>fr.didail84.photomaster</string>
-<key>CFBundleVersion</key><string>3.2.0</string>
-<key>CFBundleShortVersionString</key><string>3.2.0</string>
+<key>CFBundleVersion</key><string>3.3.0</string>
+<key>CFBundleShortVersionString</key><string>3.3.0</string>
 <key>CFBundleExecutable</key><string>PhotoMaster</string>
 <key>CFBundleIconFile</key><string>icon</string>
 <key>CFBundlePackageType</key><string>APPL</string>

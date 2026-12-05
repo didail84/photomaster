@@ -182,3 +182,92 @@ def synchroniser(lib) -> dict:
         except Exception:  # noqa: BLE001 — le rattachement des photos se refera plus tard
             pass
     return {"importes": importes, "partages": partages}
+
+
+# ----------------------------------------------------------------------------- Carrefour (socle 3.0)
+def _nom_sur(s: str) -> str:
+    s = unicodedata.normalize("NFD", str(s or "")).encode("ascii", "ignore").decode()
+    return "".join(c if (c.isalnum() or c in "._-") else "_" for c in s)[:80] or "logiciel"
+
+
+def _modifier_commun(nom: str, defaut: dict, fn) -> dict:
+    f = dossier_didail() / nom
+    try:
+        v = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        v = json.loads(json.dumps(defaut))
+    v = fn(v) or v
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(v, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(f)
+    return v
+
+
+def inscrire(version: str, suite: str = "chantier", couleur: str = "#1F7A52") -> dict:
+    """Inscrit le logiciel dans le registre du Carrefour (Documents/Didail/logiciels.json) pour que
+    les autres logiciels puissent l'ouvrir (Ctrl+Maj+K)."""
+    gele = getattr(sys, "frozen", False)
+    chemin = sys.executable
+    if gele and sys.platform == "darwin" and ".app/" in chemin:
+        chemin = chemin.split(".app/")[0] + ".app"
+    entree = {"nom": LOGICIEL, "version": version, "socle": "3.0.0", "suite": suite, "couleur": couleur, "depot": DEPOT,
+              "vu": _maintenant(), "chemin": chemin, "systeme": sys.platform}
+    if not gele:
+        entree.update({"python": True, "args": [os.path.abspath(sys.argv[0])] if sys.argv and sys.argv[0] else []})
+
+    def maj(r):
+        r.setdefault("logiciels", {})
+        r["logiciels"][LOGICIEL] = {**r["logiciels"].get(LOGICIEL, {}), **entree}
+        return r
+    return _modifier_commun("logiciels.json", {"logiciels": {}}, maj)
+
+
+def noter_activite(titre: str, chantier: str = "", type_: str = "action") -> None:
+    a = {"quand": _maintenant(), "logiciel": LOGICIEL, "type": type_, "titre": titre}
+    if chantier:
+        a["chantier"] = chantier
+
+    def maj(r):
+        l = [x for x in r.get("activite", []) if not (x.get("logiciel") == LOGICIEL and x.get("titre") == titre and x.get("chantier") == a.get("chantier"))]
+        r["activite"] = ([a] + l)[:300]
+        return r
+    _modifier_commun("activite.json", {"activite": []}, maj)
+
+
+def deposer(dest: str, contenu: dict) -> Path:
+    """Envoi vers un autre logiciel : il le trouve dans sa boîte (Documents/Didail/Boite/<logiciel>)
+    au démarrage ou dans les 20 secondes s'il est ouvert."""
+    c = {"id": uuid.uuid4().hex[:12], "quand": _maintenant(), "de": LOGICIEL, "pour": dest, **contenu}
+    d = dossier_didail() / "Boite" / _nom_sur(dest)
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / f"envoi-{int(dt.datetime.now().timestamp() * 1000)}-{c['id']}.json"
+    f.write_text(json.dumps(c, ensure_ascii=False), encoding="utf-8")
+    try:
+        noter_activite(f"Envoyé vers {dest} : {c.get('titre', '')}".strip(), c.get("chantier", ""), "envoi")
+    except OSError:
+        pass
+    return f
+
+
+def ouvrir_logiciel(nom: str) -> bool:
+    """Ouvre un autre logiciel inscrit dans le registre."""
+    import subprocess
+    try:
+        r = json.loads((dossier_didail() / "logiciels.json").read_text(encoding="utf-8"))
+        x = r["logiciels"][nom]
+    except (OSError, ValueError, KeyError):
+        return False
+    c = x.get("chemin", "")
+    if not c or not os.path.exists(c):
+        return False
+    try:
+        if x.get("python"):
+            subprocess.Popen([c] + list(x.get("args", [])), start_new_session=True)
+        elif sys.platform == "darwin" and c.endswith(".app"):
+            subprocess.Popen(["open", "-a", c])
+        else:
+            subprocess.Popen([c] + ([x["appli"]] if x.get("appli") else []), start_new_session=True)
+        return True
+    except OSError:
+        return False

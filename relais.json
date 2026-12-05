@@ -3,7 +3,7 @@
   "id": "photomaster",
   "depot": "didail84/photomaster",
   "editeur": "didail84",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "plateformes": ["mac", "windows", "linux"],
   "techno": "python-pyside6",
   "lancement": {"mac": "lancer_mac.command", "windows": "lancer_windows.bat", "linux": "lancer_linux.sh"},
