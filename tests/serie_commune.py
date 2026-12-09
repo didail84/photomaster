@@ -23,6 +23,13 @@ import time
 import traceback
 from pathlib import Path
 
+# Windows : la console n'affiche pas toujours les accents et les ✔ — on force l'UTF-8
+for _flux in (sys.stdout, sys.stderr):
+    try:
+        _flux.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 RACINE = Path(os.environ.get("SERIE_RACINE") or Path(__file__).resolve().parent.parent)
 CONF = {"exclure": [], "env": {}, "maxChamps": 40}
 try:
@@ -341,5 +348,16 @@ def principal():
 
 
 if __name__ == "__main__":
-    code = principal()
+    try:
+        code = principal()
+    except BaseException:
+        # en cas d'arrêt brutal, on rend la sortie d'erreur pour qu'on voie la cause dans le rapport GitHub
+        try:
+            os.dup2(_fd_err, 2)
+            print(traceback.format_exc(), file=sys.stderr)
+            print(JOURNAL_ERR.read_text(encoding="utf-8", errors="replace")[-4000:], file=sys.stderr)
+        except Exception:
+            pass
+        code = 1
+    sys.stdout.flush()
     os._exit(code)

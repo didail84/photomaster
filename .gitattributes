@@ -1,0 +1,17 @@
+# Fins de ligne identiques sur Windows, Mac et Linux (les bancs d'essai lisent le code tel quel)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary
+*.icns binary
+*.zip binary
+*.onnx binary
+*.woff binary
+*.woff2 binary
+# Fichiers laissés tels quels : notices pour le Bloc-notes de Windows et bibliothèques recopiées
+LISEZMOI*.txt text eol=crlf
+**/leaflet/** -text
+*.csv -text

@@ -46,6 +46,8 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           PYTHON: python
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
         run: node tests/serie.js
       - name: Rapports
         if: always()
@@ -78,6 +80,8 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
           PYTHON: python
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
         run: node tests/test-du-test.js
       - name: Rapport
         if: always()
