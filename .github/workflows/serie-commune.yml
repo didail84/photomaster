@@ -31,7 +31,8 @@ jobs:
         shell: bash
         run: |
           if [ -f package-lock.json ]; then npm ci --ignore-scripts; fi
-          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt pytest pip-audit || python -m pip install -r requirements.txt pytest; fi
+          EXTRA=$(node -e "try{console.log((require('./tests/serie.json').pipExtra||[]).join(' '))}catch(e){}")
+          if [ -f requirements.txt ]; then python -m pip install -r requirements.txt pytest pip-audit $EXTRA || python -m pip install -r requirements.txt pytest $EXTRA; fi
       - name: Bibliothèques pour l'affichage sans écran (Linux)
         if: runner.os == 'Linux' && hashFiles('requirements.txt') != ''
         run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libxkbcommon-x11-0 libfontconfig1 libdbus-1-3 libnss3 libxcomposite1 libxdamage1 libxrandr2 libxtst6 libasound2t64 || true
@@ -75,7 +76,8 @@ jobs:
         shell: bash
         run: |
           if [ -f package-lock.json ]; then npm ci --ignore-scripts; fi
-          if [ -f requirements.txt ]; then sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3; python -m pip install -r requirements.txt pytest; fi
+          EXTRA=$(node -e "try{console.log((require('./tests/serie.json').pipExtra||[]).join(' '))}catch(e){}")
+          if [ -f requirements.txt ]; then sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3; python -m pip install -r requirements.txt pytest $EXTRA; fi
       - name: Test du test
         env:
           QT_QPA_PLATFORM: offscreen

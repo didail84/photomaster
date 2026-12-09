@@ -8,5 +8,8 @@
     "python tests/test_socle.py",
     "python tests/test_core.py",
     "python tests/test_originaux.py"
+  ],
+  "pipExtra": [
+    "scikit-image"
   ]
 }
