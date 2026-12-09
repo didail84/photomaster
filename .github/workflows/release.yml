@@ -27,7 +27,7 @@ jobs:
         run: pip install -r requirements.txt && python tests/test_socle.py
       - name: Fabriquer le kit
         run: git archive --format=zip --prefix=PhotoMaster/ -o PhotoMaster-installation.zip HEAD
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: PhotoMaster ${{ github.event.release.tag_name || github.ref_name }}
           body_path: NOTES-VERSION.md
