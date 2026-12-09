@@ -1,14 +1,10 @@
-# Dependabot : GitHub prévient (et propose la correction) quand un composant utilisé a une faille connue.
+# Dependabot : seulement les CORRECTIFS DE SÉCURITÉ (failles connues), jamais les mises à jour de confort.
+# Les versions d'Electron, Node et Python sont choisies pour rester compatibles avec le Mac de 2011 (macOS 12) :
+# aucune montée de version automatique. Les alertes de sécurité s'activent dans Settings › Code security.
 version: 2
 updates:
   - package-ecosystem: pip
     directory: "/"
     schedule:
       interval: weekly
-      day: monday
-    open-pull-requests-limit: 5
-    labels: ["sécurité"]
-  - package-ecosystem: github-actions
-    directory: "/"
-    schedule:
-      interval: monthly
+    open-pull-requests-limit: 0
