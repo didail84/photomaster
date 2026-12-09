@@ -6,3 +6,10 @@ build/
 installation.json
 photomaster/assets/models/face_recognition_sface_2021dec.onnx
 controle-*.json
+
+# Clés et réglages locaux : jamais publiés
+.env
+.env.*
+node_modules/
+controle-serie-complete.json
+tests/controle-test-du-test.json
