@@ -271,3 +271,6 @@ def ouvrir_logiciel(nom: str) -> bool:
         return True
     except OSError:
         return False
+
+# Mention de propriété (socle 3.2.0) — affichée en bas de la fenêtre et dans « À propos ».
+MENTION = "© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite."

@@ -11,6 +11,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import APP_NAME, APP_VERSION
+from ..socle import MENTION
 from ..config import ALL_EXTENSIONS, resource_dir
 from ..search import FilterState
 from .actions import PhotoActions
@@ -296,6 +297,10 @@ class MainWindow(QMainWindow):
         self.cancel_btn.setVisible(False)
         self.cancel_btn.clicked.connect(self.cancel_analysis)
         sb.addPermanentWidget(self.cancel_btn)
+        mention = QLabel(MENTION)
+        mention.setObjectName("mention")
+        mention.setStyleSheet("font-size:11px; font-weight:600; padding:0 8px;")
+        sb.addPermanentWidget(mention)
         self.ctx.status.connect(self.status_label.setText)
 
     def _build_menu(self):
@@ -844,7 +849,8 @@ class MainWindow(QMainWindow):
         QMessageBox.about(self, f"À propos de {APP_NAME}",
                           f"<h3>{APP_NAME} {APP_VERSION}</h3><p>Photothèque intelligente, 100 % locale.</p>"
                           "<p>IA : CLIP (OpenAI / sentence-transformers), YuNet et SFace (OpenCV).<br>"
-                          "Lieux : GeoNames (CC-BY). Carte : © contributeurs OpenStreetMap, Leaflet.</p>")
+                          "Lieux : GeoNames (CC-BY). Carte : © contributeurs OpenStreetMap, Leaflet.</p>"
+                          f"<p><b>{MENTION}</b></p>")
 
     # ================================================================== V3.1
     def _fill_lib_combo(self):
