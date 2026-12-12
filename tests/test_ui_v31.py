@@ -96,6 +96,9 @@ from PySide6.QtWidgets import QLabel  # noqa: E402
 _m = w.statusBar().findChild(QLabel, "mention")
 assert _m is not None and _m.text() == "© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.", "mention de propriété absente"
 print("✓ mention de propriété en bas de la fenêtre")
+_m2 = [a.text().replace("&", "") for a in w.menuBar().actions()]
+assert "Partager" in _m2, _m2
+print("✓ menu Partager (envoyer, imprimer, numériser, documents)")
 w.start_analysis(scan=True)
 wait(w.worker)
 pump(1)
@@ -246,7 +249,7 @@ cr.close()
 w.ctx.app_settings.data.update(redaction_engine="local")
 
 # --- mises à jour (simulées)
-updates._opener = lambda src: json.dumps({"tag_name": "v3.4.0", "html_url": "https://github.com/didail84/photomaster",
+updates._opener = lambda src: json.dumps({"tag_name": "v3.5.0", "html_url": "https://github.com/didail84/photomaster",
                                           "body": "• Nouveautés de test"}).encode()
 shown = []
 QMessageBox.exec = lambda self: shown.append(self.text()) or 0
@@ -254,7 +257,7 @@ check_updates(w, w.ctx, manual=True)
 wait(w._update_worker)
 pump(0.3)
 print("mise à jour :", shown)
-assert shown and "3.4.0" in shown[0]
+assert shown and "3.5.0" in shown[0]
 
 # --- réglages v3.1
 from photomaster.ui.dialogs import SettingsDialog  # noqa: E402

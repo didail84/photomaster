@@ -1,4 +1,4 @@
-# Publie le kit d'installation de PhotoMaster quand une étiquette de version (v3.3.0…) est poussée
+# Publie le kit d'installation de PhotoMaster quand une étiquette de version (v3.4.0…) est poussée
 # ou qu'une release est créée : PhotoMaster-installation.zip (Installer_Mac.command, Installer_Windows.bat…).
 name: Publication
 

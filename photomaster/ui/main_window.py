@@ -362,6 +362,8 @@ class MainWindow(QMainWindow):
         m.addAction("Galerie web des photos sélectionnées…", lambda: self._on_sel(self.actions_.gallery))
         m.addSeparator()
         m.addAction("Télécharger / vérifier le modèle d'IA", self.check_ai)
+        from . import partage_qt
+        partage_qt.ajouter_menu(self, APP_NAME, barre=mb)
         m = mb.addMenu("&Aide")
         m.addAction("Guide rapide", self.show_help)
         m.addAction("🩺 Vérifier mon installation…", self.diagnostic)
