@@ -13,6 +13,8 @@
 const fs = require('fs');
 const path = require('path');
 const {spawnSync} = require('child_process');
+/* Python : pas de fichiers .pyc pendant le test du test (une erreur introduite puis retirée dans la même seconde
+   pouvait rester en cache et fausser le score). */
 
 const RACINE = process.env.SERIE_RACINE || path.join(__dirname, '..');
 const CONF = (() => { try { return JSON.parse(fs.readFileSync(path.join(RACINE, 'tests', 'serie.json'), 'utf8')); } catch (e) { return {}; } })();
@@ -23,7 +25,7 @@ let justes = 0, faux = 0; const echecs = [], infos = [];
 function cas(nom, ok, detail) { if (ok) justes++; else { faux++; echecs.push(nom + (detail !== undefined ? ' → ' + JSON.stringify(detail).slice(0, 600) : '')); } }
 
 function lancer(commande, env) {
-  const r = spawnSync(commande, {cwd: RACINE, shell: true, env: Object.assign({}, process.env, env || {}), timeout: M.delai, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024});
+  const r = spawnSync(commande, {cwd: RACINE, shell: true, env: Object.assign({}, process.env, {PYTHONDONTWRITEBYTECODE: '1'}, env || {}), timeout: M.delai, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024});
   return {code: r.status === null ? 'délai' : r.status, sortie: (r.stdout || '') + (r.stderr || '')};
 }
 
